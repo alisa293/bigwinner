@@ -145,6 +145,40 @@ html,body{height:100%;overflow:hidden}
 
 /* Hidden demo-only editor, opened by seven brand-title taps */
 .admin-overlay{display:none;position:fixed;inset:0;background:#0009;z-index:100;align-items:center;justify-content:center;padding:12px}.admin-overlay.open{display:flex}.admin-box{background:#fff;border-radius:10px;padding:16px;width:min(680px,96vw);max-height:88vh;overflow:auto;box-shadow:0 8px 35px #0005}.admin-head,.admin-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.admin-head strong{font-size:20px;color:#333}.admin-warning{background:#fff3cd;color:#725600;padding:9px;border-radius:5px;font-size:12px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-grid label{font-size:12px;color:#555;display:flex;flex-direction:column;gap:4px}.admin-grid input{width:100%;padding:9px;border:1px solid #ccc;border-radius:5px;font-size:14px}.admin-actions{justify-content:flex-start;margin-top:14px}@media(max-width:520px){.admin-grid{grid-template-columns:1fr}}
+
+
+
+/* Mobile status bar overlap fix */
+
+@media (pointer: coarse) {
+
+    :root {
+        --safe-top: max(30px, env(safe-area-inset-top, 0px));
+    }
+
+    .top {
+        top: var(--safe-top) !important;
+        z-index: 50 !important;
+        pointer-events: auto !important;
+    }
+
+    .topbtn {
+        pointer-events: auto !important;
+        touch-action: manipulation;
+        cursor: pointer;
+    }
+
+    .shell {
+        top: calc(58px + var(--safe-top)) !important;
+    }
+}
+
+@media (pointer: coarse) and (max-width: 850px) {
+    .shell {
+        top: calc(54px + var(--safe-top)) !important;
+    }
+}
+
 </style></head><body>
 <header class="top"><div class="brand">B BIGWINNER<small>≡ EVERYONE MAKES MONEY ≡</small></div><div class="ticker"><i class="fa-solid fa-volume-high"></i> Welcome To Join Big Winner <span class="smalltag">SAMPLE DATA · UI PREVIEW</span><button class="topbtn" onclick="window.location.href='https://alisa293.github.io/big-pay-chatbox/'"><i class="fa-solid fa-envelope"></i>Message</button><button class="topbtn"><i class="fa-brands fa-telegram"></i>Telegram</button><button class="topbtn"><i class="fa-solid fa-building-columns"></i>Wallets</button><button class="topbtn logout"><i class="fa-solid fa-right-from-bracket"></i></button></header>
 
